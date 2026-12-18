@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#10191e">
+<title>EDR &amp; VCH Data Downloads | DVH Crash Downloads</title>
+<meta name="description" content="Mobile EDR and Toyota Techstream VCH downloads for insurance, SIU, and legal teams. The $600 flat rate includes vehicle photos and 75 round-trip driving miles.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DVH Crash Downloads | EDR &amp; VCH Data Retrieval">
+<meta property="og:description" content="Mobile crash data retrieval and vehicle photos for claims, SIU, and legal teams.">
+<meta property="og:image" content="assets/vehicle-diagnostics.webp">
+<link rel="icon" href="assets/dvh-laptop-plug-badge.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/vehicle-diagnostics.webp">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <span class="mono loader-label">Reading module</span>
+    <svg class="loader-trace" viewBox="0 0 320 60" preserveAspectRatio="none"><path d="M0 40 H90 L104 40 112 12 122 54 132 28 140 40 H320" pathLength="1"/></svg>
+    <span class="loader-count" id="loader-count">000</span>
+  </div>
+</div>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><i></i></div>
+<div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+
+<header class="nav" id="top-nav">
+  <a class="brand" href="#top" aria-label="DVH Crash Data Downloads, back to top">
+    <img src="assets/dvh-laptop-plug-badge.webp" alt="" width="44" height="44">
+    <span><b>DVH</b><small>Crash Data Downloads</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#services">Services</a>
+    <a href="#edr">EDR Downloads</a>
+    <a href="#vch">VCH / Techstream</a>
+    <a href="#siu">SIU</a>
+    <a href="#attorneys">Attorneys</a>
+    <a href="#pricing">Rates</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-teal nav-cta magnetic" href="#request"><span>Start an assignment</span></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu" hidden data-lenis-prevent>
+  <nav aria-label="Mobile">
+    <a href="#services"><em>01</em>Services</a>
+    <a href="#edr"><em>02</em>EDR Downloads</a>
+    <a href="#vch"><em>03</em>VCH / Techstream</a>
+    <a href="#siu"><em>04</em>SIU</a>
+    <a href="#attorneys"><em>05</em>Attorneys</a>
+    <a href="#pricing"><em>06</em>Rates</a>
+    <a href="#about"><em>07</em>About</a>
+    <a href="#faq"><em>08</em>FAQ</a>
+    <a class="btn btn-teal" href="#request"><span>Start an assignment</span></a>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="eyebrow"><i class="dot"></i>EDR &amp; VCH Downloads</p>
+    <h1 class="display">
+      <span class="line"><span>Crash data.</span></span>
+      <span class="line"><span class="teal">One flat rate.</span></span>
+    </h1>
+    <p class="lede hero-fade">On-site <strong>Event Data Recorder (EDR)</strong> and <strong>Vehicle Control History (VCH)</strong> downloads with vehicle photos for insurance, SIU, and legal teams. The <strong>$600 flat rate</strong> includes 75 driving miles round trip from Los Angeles County.</p>
+    <div class="hero-actions hero-fade">
+      <a class="btn btn-teal magnetic" href="#request"><span>Start an assignment</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn btn-ghost magnetic" href="#pricing"><span>View rates</span></a>
+    </div>
+    <div class="hero-notes hero-fade">
+      <a class="note" href="#coverage"><span class="mono">Bosch CDR software for EDR downloads</span><b>Check supported vehicles →</b></a>
+      <a class="note" href="#service-area"><span class="mono">Service area</span><b>Serving Southern California and surrounding areas →</b></a>
+    </div>
+  </div>
+
+  <div class="hero-visual" id="hero-visual">
+    <div class="frame">
+      <img src="assets/vehicle-diagnostics.webp" alt="A diagnostic laptop beside a vehicle in an inspection bay" width="1440" height="960" fetchpriority="high">
+      <div class="scan" aria-hidden="true"></div>
+      <div class="hud" aria-hidden="true">
+        <b class="c tl"></b><b class="c tr"></b><b class="c bl"></b><b class="c br"></b>
+        <span class="mono hud-top"><i class="dot"></i>On-site retrieval</span>
+        <span class="mono hud-bot">EDR · VCH · Vehicle photos</span>
+      </div>
+    </div>
+    <div class="rate-chip" aria-hidden="true">
+      <span class="mono">Flat rate</span>
+      <b>$600</b>
+      <span class="mono">Photos · Data · 75 mi</span>
+    </div>
+  </div>
+
+  <div class="scroll-cue mono" aria-hidden="true"><i></i>Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Event Data Recorder</span><i></i><span class="out">Vehicle Control History</span><i></i><span>Vehicle Photos</span><i></i><span class="out">$600 Flat Rate</span><i></i><span>Southern California</span><i></i><span class="out">Bosch CDR</span><i></i><span>Toyota Techstream</span><i></i>
+    <span>Event Data Recorder</span><i></i><span class="out">Vehicle Control History</span><i></i><span>Vehicle Photos</span><i></i><span class="out">$600 Flat Rate</span><i></i><span>Southern California</span><i></i><span class="out">Bosch CDR</span><i></i><span>Toyota Techstream</span><i></i>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="sec-head">
+    <p class="eyebrow" data-reveal><span class="idx">01</span>Services</p>
+    <h2 class="h2" data-split>Choose your download</h2>
+    <p class="sub" data-reveal>Available records depend on the vehicle, its systems, and the data it has stored.</p>
+  </div>
+  <div class="cards">
+    <article class="card spot" data-reveal>
+      <div class="card-top"><span class="tag">EDR</span><svg class="glyph" viewBox="0 0 120 48" aria-hidden="true"><path d="M0 34H38l8 0 6-26 8 36 7-18 5 8H120"/></svg></div>
+      <h3>Event Data Recorder</h3>
+      <p>Retrieve available crash event data from a supported vehicle. Depending on the vehicle and event, the record may include speed, braking, or restraint information.</p>
+      <div class="card-links">
+        <a class="link-arrow" href="#request" data-service="EDR download">Request an EDR download</a>
+        <a class="link-quiet" href="#coverage">Check Bosch vehicle coverage</a>
+      </div>
+    </article>
+    <article class="card spot" data-reveal>
+      <div class="card-top"><span class="tag">VCH</span><svg class="glyph" viewBox="0 0 120 48" aria-hidden="true"><path d="M0 30h20v-14h14v22h14V12h14v20h14V22h14v12h30"/></svg></div>
+      <h3>Toyota Techstream VCH</h3>
+      <p>Retrieve Vehicle Control History (VCH) on supported Toyota, Lexus, and Scion vehicles using Toyota Techstream.</p>
+      <div class="card-links">
+        <a class="link-arrow" href="#request" data-service="VCH download">Request a VCH download</a>
+        <a class="link-quiet" href="#vch">What VCH records</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- EDR -->
+<section class="section edr" id="edr">
+  <div class="edr-grid">
+    <div class="edr-sticky">
+      <p class="eyebrow" data-reveal><span class="idx">02</span>Event Data Recorder</p>
+      <h2 class="h2" data-split>What does an EDR record?</h2>
+      <p class="sub" data-reveal>An Event Data Recorder (EDR), also called an electronic data recorder or vehicle black box, can save a short record around a qualifying crash event. The record can provide a snapshot of vehicle conditions before and during the event.</p>
+
+      <figure class="scope" id="scope" data-reveal>
+        <figcaption class="mono"><span><i class="dot"></i>Illustrative trace</span><span>Not case data</span></figcaption>
+        <svg viewBox="0 0 600 300" role="img" aria-label="Illustration of a speed trace falling as brakes apply before an event marker">
+          <g class="grid-lines"><path d="M0 60H600M0 120H600M0 180H600M0 240H600M100 0V300M200 0V300M300 0V300M400 0V300M500 0V300"/></g>
+          <path class="tr-speed" d="M0 78 C80 74 150 70 230 72 S330 82 380 120 430 190 470 232" pathLength="1"/>
+          <path class="tr-input" d="M0 214 C80 212 160 206 230 210 S300 250 330 262 H470" pathLength="1"/>
+          <rect class="tr-brake" x="330" y="268" width="140" height="10" rx="2"/>
+          <path class="tr-delta" d="M470 232 L482 60 496 268 510 150 522 210 540 196 H600" pathLength="1"/>
+          <g class="tr-event"><path d="M470 0V300"/><circle cx="470" cy="232" r="6"/></g>
+          <g class="tr-belt"><rect x="492" y="18" width="92" height="26" rx="13"/><circle cx="506" cy="31" r="4"/></g>
+          <text x="10" y="64" class="lbl l-speed">SPEED</text>
+          <text x="10" y="200" class="lbl l-input">ACCELERATOR</text>
+          <text x="334" y="294" class="lbl l-brake">BRAKE APPLIED</text>
+          <text x="478" y="294" class="lbl l-event">EVENT</text>
+          <text x="516" y="36" class="lbl l-belt">RESTRAINTS</text>
+        </svg>
+      </figure>
+      <a class="btn btn-teal magnetic" href="#request" data-service="EDR download" data-reveal><span>Request an EDR download</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="edr-list">
+      <p class="mono list-title">What you may find</p>
+      <article class="find" data-find="speed"><span class="mono">A</span><div><h3>Speed and braking.</h3><p>Recorded vehicle speed and whether the service brake was applied.</p></div></article>
+      <article class="find" data-find="input"><span class="mono">B</span><div><h3>Driver inputs.</h3><p>Accelerator input and, on some vehicles, steering information.</p></div></article>
+      <article class="find" data-find="delta"><span class="mono">C</span><div><h3>Change in velocity.</h3><p>Often called delta-V, this describes a change in speed in a recorded direction during the event.</p></div></article>
+      <article class="find" data-find="belt"><span class="mono">D</span><div><h3>Restraints.</h3><p>Depending on the vehicle, the record may include seat belt status or airbag deployment information.</p></div></article>
+      <p class="fine">Records vary by vehicle, module, and event. A retrieved event may predate the incident under review.</p>
+      <a class="link-arrow" href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-563/section-563.7" target="_blank" rel="noopener">See the federal EDR data elements</a>
+    </div>
+  </div>
+
+  <div class="coverage spot" id="coverage" data-reveal>
+    <div>
+      <p class="mono"><i class="dot"></i>Compatibility</p>
+      <h3>Check Bosch vehicle coverage</h3>
+    </div>
+    <p>DVH uses Bosch Crash Data Retrieval (CDR) software exclusively for supported EDR downloads. Search the Bosch coverage list by year, make, and model, then check the listed module and market. Retrieval depends on vehicle access and whether the module saved the relevant data.</p>
+    <a class="btn btn-ghost magnetic" href="https://cdn.shopify.com/s/files/1/0522/0751/7864/files/CDR_v26.2_Vehicle_Coverage_List_R1_0_0.pdf?v=1793030252" target="_blank" rel="noopener"><span>Open Bosch CDR coverage list (PDF)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+  </div>
+</section>
+
+<!-- VCH -->
+<section class="vch" id="vch">
+  <div class="vch-media">
+    <img src="assets/collision-aftermath.webp" alt="Illustration of a dark sedan and a silver SUV with bumper damage after a rear-end collision" width="1440" height="960" loading="lazy" data-parallax>
+  </div>
+  <div class="vch-inner">
+    <div class="sec-head">
+      <p class="eyebrow" data-reveal><span class="idx">03</span>Vehicle Control History</p>
+      <h2 class="h2" data-split>Techstream VCH for Toyota, Lexus, and Scion</h2>
+      <p class="sub" data-reveal>Vehicle Control History (VCH) records certain events on supported Toyota, Lexus, and Scion vehicles. DVH uses Toyota Techstream to retrieve those records. Availability depends on the model year, equipment, and what the vehicle saved.</p>
+      <a class="btn btn-teal magnetic" href="#request" data-service="VCH download" data-reveal><span>Request a VCH download</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <p class="mono list-title" data-reveal>What VCH can add</p>
+    <div class="trio">
+      <article class="glass" data-reveal><span class="mono">01</span><h3>Events beyond a crash.</h3><p>Depending on the system, records can include certain braking or driver-assistance events even when there is no EDR crash record.</p></article>
+      <article class="glass" data-reveal><span class="mono">02</span><h3>Conditions around a trigger.</h3><p>Available information may include speed, system activity, or timing information.</p></article>
+      <article class="glass" data-reveal><span class="mono">03</span><h3>Forward camera images.</h3><p>Certain Toyota and Lexus systems may save images linked to an event. Camera images depend on the model, equipment, trigger, and stored records.</p></article>
+    </div>
+    <p class="addon" data-reveal><b>+$150</b><span>VCH and EDR are separate data sources. Add VCH to an EDR download for the same vehicle for an additional $150.</span></p>
+  </div>
+</section>
+
+<!-- AUDIENCES -->
+<section class="paper" id="audiences">
+  <div class="aud" id="siu">
+    <div class="aud-head">
+      <p class="eyebrow ink" data-reveal><span class="idx">04</span>Insurance claims and special investigations</p>
+      <h2 class="h2" data-split>Data collection for insurers and SIU</h2>
+      <p class="sub" data-reveal>Insurance adjusters and Special Investigations Unit (SIU) teams can request available EDR or VCH records and vehicle photos for disputed claims or suspected insurance fraud, including cases with a repair, release, or salvage deadline.</p>
+      <a class="btn btn-ink magnetic" href="#request" data-reveal><span>Start a claims or SIU assignment</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <div class="aud-list">
+      <p class="mono list-title">What to include</p>
+      <ol>
+        <li data-reveal>The claim number, incident date, and vehicle details.</li>
+        <li data-reveal>Where the vehicle is held and who can authorize access.</li>
+        <li data-reveal>Any repair, auction, or release deadline and which data source you need.</li>
+      </ol>
+      <p class="fine" data-reveal>DVH supplies the available download and vehicle photos for your team’s review. Scope is limited to retrieval and documentation.</p>
+    </div>
+  </div>
+
+  <div class="aud" id="attorneys">
+    <div class="aud-head">
+      <p class="eyebrow ink" data-reveal><span class="idx">05</span>For attorneys and expert witnesses</p>
+      <h2 class="h2" data-split>Crash data for personal injury law firms</h2>
+      <p class="sub" data-reveal>Personal injury attorneys and defense counsel can request EDR or VCH downloads and vehicle photos for a crash case. Share the retrieved files with your expert witness or accident reconstruction team for independent review.</p>
+      <a class="btn btn-ink magnetic" href="#request" data-reveal><span>Start a legal assignment</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <div class="aud-list">
+      <p class="mono list-title">Before requesting a download</p>
+      <ol>
+        <li data-reveal>Identify the vehicle, its location, and the person who can provide access authorization.</li>
+        <li data-reveal>Flag release dates, evidence handling instructions, and any requirements for a joint inspection.</li>
+        <li data-reveal>Include a case reference and the download type your team is requesting.</li>
+      </ol>
+      <p class="fine" data-reveal>A DVH download is a collection service. Expert interpretation, opinions, reconstruction, and testimony are outside the scope.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="price-left">
+    <p class="eyebrow ink"><span class="idx">06</span>Pricing</p>
+    <div class="price" aria-label="$600 flat rate"><sup>$</sup><span id="price-num" data-count="600">600</span></div>
+    <p class="price-label">Flat rate</p>
+  </div>
+  <div class="price-right">
+    <h2 class="h2" data-split>What’s included</h2>
+    <ul class="incl">
+      <li data-reveal><span class="mono">01</span>EDR or VCH data retrieval</li>
+      <li data-reveal><span class="mono">02</span>Vehicle photos</li>
+      <li data-reveal><span class="mono">03</span>75 miles of driving</li>
+    </ul>
+    <p class="addon-ink" data-reveal><b>VCH add-on: $150</b> with an EDR download for the same vehicle. <b>$750 total.</b></p>
+    <p class="fine" data-reveal>For multiple vehicles or requests beyond the included driving distance, ask DVH to confirm scope and pricing before scheduling.</p>
+    <a class="btn btn-ink magnetic" href="#request" data-reveal><span>Start an assignment</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="about-top">
+    <div class="sec-head">
+      <p class="eyebrow" data-reveal><span class="idx">07</span>About DVH</p>
+      <h2 class="h2" data-split>From request to download</h2>
+      <p class="sub" data-reveal>DVH Crash Downloads provides on-site EDR and VCH retrieval and vehicle photography for claims and legal teams.</p>
+      <p class="sub" id="service-area" data-reveal>We serve Southern California and surrounding areas. Share the vehicle’s location with your assignment so we can confirm coverage and travel before scheduling.</p>
+    </div>
+    <div class="badge" data-reveal>
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100 100m-88 0a88 88 0 1 1 176 0a88 88 0 1 1-176 0"/></defs><text><textPath href="#circ" textLength="546" lengthAdjust="spacing">ON-SITE EDR · VCH RETRIEVAL · VEHICLE PHOTOS · SOUTHERN CALIFORNIA · </textPath></text></svg>
+      <img src="assets/dvh-laptop-plug-badge.webp" alt="DVH Crash Data Downloads badge with two cars, a laptop, and a diagnostic connector" width="640" height="640" loading="lazy">
+    </div>
+  </div>
+  <div class="steps" id="steps">
+    <div class="rail" aria-hidden="true"><i></i></div>
+    <article class="step" data-reveal><span class="num">1</span><h3>Send vehicle details</h3><p>Include year, make, model, VIN if available, location, and the service you need.</p></article>
+    <article class="step" data-reveal><span class="num">2</span><h3>Confirm access and scope</h3><p>Identify the vehicle custodian and flag special access needs, travel, or deadlines.</p></article>
+    <article class="step" data-reveal><span class="num">3</span><h3>Collect the records</h3><p>DVH photographs the vehicle and retrieves the available data within the confirmed scope.</p></article>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="faq-head">
+    <p class="eyebrow" data-reveal><span class="idx">08</span>FAQ</p>
+    <h2 class="h2" data-split>Before you book</h2>
+    <p class="sub" data-reveal>Answers about compatibility, access, and the $600 flat rate.</p>
+    <a class="btn btn-teal magnetic" href="#request" data-reveal><span>Start an assignment</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </div>
+  <div class="faq-list">
+    <details><summary>How do I submit an assignment?</summary><div><p>Complete the assignment form and select Submit case. The site displays a case reference after it receives your request.</p></div></details>
+    <details><summary>What should I have ready?</summary><div><p>Share the year, make, model, and VIN if available, plus the vehicle’s location and access contact. Include a claim or case number, the incident date, and any deadlines.</p></div></details>
+    <details><summary>What is the difference between EDR and VCH?</summary><div><p>EDR records vehicle conditions around certain crash events. VCH can retain a separate history of selected control-system events on supported vehicles. Ask for help choosing if you are unsure which one you need.</p></div></details>
+    <details><summary>How does Berla infotainment data differ from EDR and VCH?</summary><div><p>Tools such as Berla iVe can retrieve information stored in supported infotainment and other vehicle systems. EDR crash records and Toyota Techstream VCH records come from different systems. DVH’s download service covers EDR and VCH.</p></div></details>
+    <details><summary>Why does DVH use Bosch CDR software and equipment for EDR downloads?</summary><div><p>DVH standardizes on Bosch Crash Data Retrieval (CDR) software and the Bosch interface and cables specified for each supported EDR application. Bosch publishes vehicle and module coverage, hardware requirements, and retrieval instructions. Using the specified setup helps us check compatibility before a visit and follow a consistent process for retrieving available crash data.</p><p>Some vehicles require a manufacturer-specific tool. DVH confirms compatibility before scheduling and uses Toyota Techstream for VCH on supported Toyota, Lexus, and Scion vehicles.</p></div></details>
+    <details><summary>Why avoid a generic scanner or unsupported EDR tool?</summary><div><p>A diagnostic scanner may read fault codes even when it has no documented support for crash-data retrieval. An unsupported tool or adapter may fail to communicate with the EDR module or retrieve only part of the available record. Treat an unsuccessful read with an unsupported tool as inconclusive.</p><p>For Bosch-supported vehicles, DVH follows Bosch’s specifications for the software, interface, cables, and adapters. For other vehicles, check the manufacturer’s guidance for the specified EDR retrieval tool and procedure.</p></div></details>
+    <details><summary>Can every vehicle be downloaded?</summary><div><p>Check the <a href="#coverage">Bosch CDR coverage list</a> for EDR support. Share the VIN and vehicle details to confirm compatibility. Access, module condition, and stored records affect retrieval.</p></div></details>
+    <details><summary>Can an EDR record an event if airbags did not deploy?</summary><div><p>Some vehicles may record a qualifying event without airbag deployment. Whether the vehicle recorded the event depends on its system and what happened.</p></div></details>
+    <details><summary>Which vehicle brands are supported by Toyota Techstream for VCH?</summary><div><p>Toyota Techstream can access VCH on supported Toyota, Lexus, and Scion vehicles. Share the vehicle’s year, model, and VIN so DVH can check what data may be available.</p></div></details>
+    <details><summary>Does a VCH download always include camera images?</summary><div><p>Camera images are available only when the vehicle is equipped to save them and its systems recorded and retained images linked to a supported event.</p></div></details>
+    <details><summary>What if the vehicle has no power or is at a salvage yard?</summary><div><p>Flag that when you request the download, along with the yard contact and any access restrictions. DVH can confirm whether retrieval is feasible and what access is required.</p></div></details>
+    <details><summary>Who arranges access to the vehicle?</summary><div><p>Provide the custodian’s contact details and identify who can authorize access. DVH can then confirm the arrangements before scheduling.</p></div></details>
+    <details><summary>What’s included in the $600 rate?</summary><div><p>The flat rate includes the requested data retrieval, vehicle photos, and 75 miles of driving. Ask DVH to confirm pricing for additional mileage or multiple vehicles.</p></div></details>
+    <details><summary>Can I add VCH to an EDR download?</summary><div><p>Yes. Add VCH to an EDR download for the same supported vehicle for $150, bringing the total to $750. Choose EDR + VCH download on the assignment form.</p></div></details>
+    <details><summary>Where do the 75 included driving miles start?</summary><div><p>The $600 flat rate includes up to 75 miles of driving, measured round trip from Los Angeles County. That total covers the drive to the vehicle and back. Ask DVH to confirm travel before scheduling if the trip may exceed 75 miles.</p></div></details>
+    <details><summary>Where do you provide on-site downloads?</summary><div><p>DVH takes mobile EDR and VCH assignments in Southern California. Include the vehicle’s city and storage facility so we can confirm coverage and travel before scheduling.</p></div></details>
+    <details><summary>What if no data is available to download?</summary><div><p>DVH will let you know whether it found no relevant records or could not complete the download. You’ll still receive any vehicle photos taken during the visit.</p><p>An event may fall below the vehicle’s recording threshold, or the model or module may lack support for the requested record. Some older, non-deployment EDR events can be overwritten. Damage or an inaccessible module can also prevent retrieval. The absence of a retrievable record alone does not establish whether a crash occurred.</p></div></details>
+    <details><summary>Can I request a rush assignment?</summary><div><p>Include your deadline in the request so DVH can confirm availability before you rely on a delivery date.</p></div></details>
+    <details><summary>Does DVH analyze the download or determine fault?</summary><div><p>DVH retrieves available records and photographs the vehicle. Your claims, legal, or expert team handles interpretation and conclusions.</p></div></details>
+  </div>
+</section>
+
+<!-- REQUEST -->
+<section class="request" id="request">
+  <div class="req-media">
+    <img src="assets/damage-documentation.webp" alt="Illustration of a technician photographing a damaged silver car beside a diagnostic laptop" width="1200" height="900" loading="lazy" data-parallax>
+    <div class="req-chip">
+      <span class="mono">$600 flat rate</span>
+      <b>Vehicle photos, data retrieval, and 75 miles of driving</b>
+    </div>
+  </div>
+  <div class="req-form">
+    <p class="eyebrow" data-reveal><span class="idx">09</span>Assignments</p>
+    <h2 class="h2" data-split>Start an assignment</h2>
+    <p class="sub" data-reveal>Enter the vehicle and case details below. We’ll use your contact information to follow up about vehicle access and scheduling.</p>
+    <form id="assignment" method="post" action="/api/cases">
+      <label>Name <input name="name" autocomplete="name" maxlength="120" required></label>
+      <label>Email <input name="email" type="email" autocomplete="email" maxlength="180" required></label>
+      <label>Company <span class="optional">(optional)</span><input name="company" autocomplete="organization" maxlength="160"></label>
+      <label>Phone <span class="optional">(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      <label class="full">Service <select id="download-type" name="service" required><option value="">Select a service</option><option>EDR download</option><option>VCH download</option><option value="EDR + VCH download">EDR + VCH download ($750)</option><option>Help me choose</option></select></label>
+      <label>Vehicle year, make and model <input name="vehicle" maxlength="160" placeholder="e.g. 2021 Toyota Camry" required></label>
+      <label>Vehicle location <input name="location" maxlength="200" placeholder="City and state, or facility name" required></label>
+      <label>VIN <span class="optional">(optional)</span><input name="vin" maxlength="17" autocapitalize="characters" spellcheck="false"></label>
+      <label>Claim or case number <span class="optional">(optional)</span><input name="claim" maxlength="80"></label>
+      <label class="full">Incident date <span class="optional">(optional)</span><input name="incident" type="date"></label>
+      <label class="full">Vehicle access, deadlines, or other instructions <span class="optional">(optional)</span><textarea name="notes" rows="4" maxlength="1500"></textarea></label>
+      <div hidden><label>Website <input name="website" maxlength="120" autocomplete="off" tabindex="-1"></label></div>
+      <p class="fine full">For supplemental documents, contact <a href="mailto:assignments@dvhcrashdownloads.com">assignments@dvhcrashdownloads.com</a> and include your case reference.</p>
+      <button class="btn btn-teal full magnetic" type="submit"><span id="submit-label">Submit case</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      <p class="status full" id="form-status" role="status" tabindex="-1"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="foot-word" aria-hidden="true">DVH</div>
+  <div class="foot-row">
+    <a class="brand" href="#top"><img src="assets/dvh-laptop-plug-badge.webp" alt="" width="44" height="44" loading="lazy"><span><b>DVH</b><small>Crash Data Downloads</small></span></a>
+    <a class="mono" href="mailto:assignments@dvhcrashdownloads.com">assignments@dvhcrashdownloads.com</a>
+    <a class="mono top-link" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>
